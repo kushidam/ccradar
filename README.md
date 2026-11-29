@@ -97,6 +97,15 @@ GitHub Actions が毎日 9:00 (JST) にワークフローを実行し、`data/st
 
 パッケージ管理に [uv](https://docs.astral.sh/uv/) を使用しています。
 
+Python のバージョンは `.python-version`（3.12）で固定しています。手元に 3.12 がなくても uv が自動で取得します（GitHub Actions も同じファイルを参照します）。
+
+別バージョンで作られた古い `.venv` がある場合は、削除してから作り直してください。
+
+```bash
+rm -rf .venv
+uv sync
+```
+
 ```bash
 # 依存関係のインストール（仮想環境作成 + パッケージインストール）
 uv sync
