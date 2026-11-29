@@ -25,7 +25,7 @@ jobs:
       - name: Python セットアップ
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version-file: .python-version
 
       - name: 依存パッケージのインストール
         run: uv sync
